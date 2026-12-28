@@ -1,0 +1,7 @@
+// Exemplo de violação da G11: a camada domain importando um service.
+// Aplique copiando para api/src/domain/exemplo-g11.ts e rode os gates.
+import { formatTicketRef } from '../services/notification-service'
+
+export function refDoDominio(ticket: { id: string; title: string }): string {
+  return formatTicketRef(ticket)
+}

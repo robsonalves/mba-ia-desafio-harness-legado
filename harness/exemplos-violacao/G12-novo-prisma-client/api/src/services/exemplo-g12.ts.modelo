@@ -1,0 +1,6 @@
+// Exemplo de violação da G12: instanciar PrismaClient fora de
+// api/src/repositories/prisma.ts. Aplique copiando para
+// api/src/services/exemplo-g12.ts e rode os gates.
+import { PrismaClient } from '@prisma/client'
+
+export const prismaExtra = new PrismaClient()

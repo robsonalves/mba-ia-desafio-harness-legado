@@ -20,7 +20,7 @@ module.exports = {
       name: 'G7',
       comment: 'o pacote openai só pode ser importado em api/src/integrations/.',
       severity: 'error',
-      from: { path: '^api/src/', pathNot: '^api/src/integrations/' },
+      from: { path: '^(api|web)/src/', pathNot: '^api/src/integrations/' },
       to: { path: 'node_modules/openai' },
     },
     {

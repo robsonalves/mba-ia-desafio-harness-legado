@@ -154,13 +154,15 @@ function gateKnip() {
 // ---------- G5: process.env / import.meta.env fora de config ----------
 function gateEnv() {
   log('[G5] scanner de env')
+  const envApi = /process\s*\.\s*env\b|process\s*\[\s*['"`]env['"`]\s*\]/
+  const envWeb = /import\s*\.\s*meta\s*\.\s*env\b|import\s*\.\s*meta\s*\[\s*['"`]env['"`]\s*\]/
   for (const f of walk(path.join(ROOT, 'api', 'src'), ['.ts', '.tsx'])) {
     if (rel(f).startsWith('api/src/config/')) continue
-    if (/process\.env/.test(readFileSync(f, 'utf8'))) add('G5', rel(f))
+    if (envApi.test(readFileSync(f, 'utf8'))) add('G5', rel(f))
   }
   for (const f of walk(path.join(ROOT, 'web', 'src'), ['.ts', '.tsx'])) {
     if (rel(f).startsWith('web/src/config/')) continue
-    if (/import\.meta\.env/.test(readFileSync(f, 'utf8'))) add('G5', rel(f))
+    if (envWeb.test(readFileSync(f, 'utf8'))) add('G5', rel(f))
   }
 }
 
