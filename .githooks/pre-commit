@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Roda os gates de tipo (G1) e lint (G2) antes de cada commit e bloqueia
+# o commit quando falham. Ativado por `git config core.hooksPath .githooks`
+# (o scripts/up.sh faz isso sem passo extra).
+set -uo pipefail
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+echo "pre-commit: rodando gates de tipo e lint..."
+if node scripts/gates/run.mjs --rules=G1,G2; then
+  exit 0
+fi
+
+echo ""
+echo "pre-commit: commit bloqueado — corrija as violações de tipo/lint acima." >&2
+exit 1
