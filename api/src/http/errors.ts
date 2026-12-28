@@ -1,16 +1,9 @@
 import { NextFunction, Request, Response } from 'express'
+import { HttpError } from '../domain/errors'
 
-export class HttpError extends Error {
-  constructor(
-    public status: number,
-    public code: string,
-    message: string,
-  ) {
-    super(message)
-  }
-}
+export { HttpError }
 
-export function asyncHandler(fn: (req: any, res: Response, next: NextFunction) => Promise<any>) {
+export function asyncHandler(fn: (req: Request, res: Response, next: NextFunction) => Promise<unknown>) {
   return (req: Request, res: Response, next: NextFunction) => {
     fn(req, res, next).catch(next)
   }
@@ -20,14 +13,15 @@ export function notFoundHandler(_req: Request, res: Response) {
   res.status(404).json({ error: 'not_found', message: 'Rota não encontrada' })
 }
 
-export function errorHandler(err: any, _req: Request, res: Response, _next: NextFunction) {
+export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction) {
   if (err instanceof HttpError) {
     return res.status(err.status).json({ error: err.code, message: err.message })
   }
-  if (err.name === 'MulterError') {
-    return res.status(422).json({ error: 'validation_error', message: err.message })
+  const details = err as { name?: string; type?: string; message?: string }
+  if (details.name === 'MulterError') {
+    return res.status(422).json({ error: 'validation_error', message: details.message })
   }
-  if (err.type === 'entity.parse.failed') {
+  if (details.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'bad_request', message: 'JSON inválido' })
   }
   console.log('erro inesperado', err)
